@@ -25,6 +25,17 @@ Optional Input Variables
 - `$AC_BADGE_TEXTCOLOR`: Badge version text color. You can use full color name (blue,orange,...), hex codes(#0000FF,#FFA500,...) or rgb values(rgb(0,0,255),rgb(255,165,0),...) `white` by default
 - `$AC_BADGE_CORNER_SHIFT`: This value defines how much the top-right badge should shift toward the bottom-left, based on a percentage of the image dimensions. The default value is `5`.
 
+## Running tests
+
+Unit tests use [bats-core](https://github.com/bats-core/bats-core) and live in `test/test_main.bats`.
+
+```bash
+brew install bats-core   # or: npm install -g bats
+bats test/
+```
+
+`main.sh` can be sourced without running, so the tests load its functions directly. ImageMagick is stubbed, so you don't need it installed, and tests only write to a temporary directory.
+
 Example
 ---
 |Original|Modified|
